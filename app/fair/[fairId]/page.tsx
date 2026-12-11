@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { FairLanding } from "@/components/FairLanding";
 import { getFairById } from "@/lib/fair";
+import { fairJsonLd, jsonLdScript } from "@/lib/fair-jsonld";
 
 export const revalidate = 60;
 
@@ -18,7 +19,16 @@ export default async function FairDetailPage({ params }: Props) {
     notFound();
   }
 
-  return <FairLanding fair={fair} />;
+  return (
+    <>
+      {/* Machine-readable event details for search engines + AI agents */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(fairJsonLd(fair)) }}
+      />
+      <FairLanding fair={fair} />
+    </>
+  );
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -27,5 +37,6 @@ export async function generateMetadata({ params }: Props) {
     title: fair
       ? `${fair.name} · IAES International Education Fairs`
       : "Fair not found · IAES International Education Fairs",
+    ...(fair?.description ? { description: fair.description } : {}),
   };
 }
