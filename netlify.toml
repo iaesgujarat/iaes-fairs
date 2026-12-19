@@ -39,3 +39,16 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Saarthi (the AI counsellor service, repo iaes-saarthi) is proxied same-origin
+# at /api/saarthi/* by netlify/edge-functions/saarthi-proxy.ts, which declares
+# its own route. It is an edge function rather than a [[redirects]] rule because
+# a redirect cannot add the x-saarthi-proxy header the service requires, nor
+# carry the client IP through for its per-IP rate limits.
+#
+# Needs two environment variables with the Functions scope:
+#   SAARTHI_ORIGIN        the Cloud Run URL, e.g. https://saarthi-xxxx.a.run.app
+#   SAARTHI_PROXY_SECRET  the same value as the service's SAARTHI_PROXY_SECRET
+# Variables declared in this file are NOT visible to edge functions; set them in
+# the Netlify UI or with `netlify env:set`. Until SAARTHI_ORIGIN is set the
+# route answers 503 with a message saying so.
