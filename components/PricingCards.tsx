@@ -97,6 +97,7 @@ export function PricingCards({
           <button
             type="button"
             onClick={() => onSelect("EARLYBIRD")}
+            aria-pressed={selectedTier === "EARLYBIRD"}
             className={`${card} ${
               selectedTier === "EARLYBIRD"
                 ? "border-navy bg-navy text-white"
@@ -123,6 +124,9 @@ export function PricingCards({
         <div
           role={state.standardIsPassive ? undefined : "button"}
           tabIndex={state.standardIsPassive ? undefined : 0}
+          aria-pressed={
+            state.standardIsPassive ? undefined : selectedTier === "STANDARD"
+          }
           onClick={() =>
             !state.standardIsPassive && onSelect("STANDARD")
           }
@@ -175,6 +179,7 @@ export function PricingCards({
             type="button"
             disabled={slots?.isSoldOut ?? false}
             onClick={() => onSelect("PREMIUM")}
+            aria-pressed={selectedTier === "PREMIUM"}
             className={`${card} ${
               slots?.isSoldOut
                 ? "cursor-not-allowed border-gray-200 bg-gray-50 opacity-50"

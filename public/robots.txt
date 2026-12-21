@@ -15,3 +15,6 @@ Disallow: /portal/
 Allow: /sw.js
 Allow: /manifest.webmanifest
 Allow: /icons/
+
+# Full list of public pages
+Sitemap: https://fairs.iaesgujarat.org/sitemap.xml

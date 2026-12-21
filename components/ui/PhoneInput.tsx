@@ -39,6 +39,7 @@ export function PhoneInput({
   const [iso, setIso] = React.useState(() => isoForUniversityCountry(country));
   const [userPickedIso, setUserPickedIso] = React.useState(false);
   const [national, setNational] = React.useState("");
+  const numberId = React.useId();
 
   // Track the latest onChange without making it a re-emit trigger.
   const onChangeRef = React.useRef(onChange);
@@ -65,7 +66,10 @@ export function PhoneInput({
   return (
     <div className="w-full">
       {label && (
-        <label className="mb-1.5 block text-sm font-medium text-navy">
+        <label
+          htmlFor={numberId}
+          className="mb-1.5 block text-sm font-medium text-navy"
+        >
           {label}
           {required && <span className="ml-0.5 text-gold-500">*</span>}
         </label>
@@ -89,6 +93,7 @@ export function PhoneInput({
         <input
           type="tel"
           inputMode="tel"
+          id={numberId}
           value={national}
           onChange={(e) => setNational(e.target.value)}
           placeholder="98765 43210"
