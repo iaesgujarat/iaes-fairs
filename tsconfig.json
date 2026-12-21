@@ -22,5 +22,9 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  // netlify/edge-functions runs on Deno, not Node: it resolves
+  // @netlify/edge-functions and the Netlify.* globals at deploy time, and
+  // type-checking it against this config would fail the Next build.
+  // netlify/functions/*.mts are already outside "include" for the same reason.
+  "exclude": ["node_modules", "netlify/edge-functions"]
 }
