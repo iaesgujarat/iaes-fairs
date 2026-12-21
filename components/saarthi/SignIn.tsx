@@ -9,9 +9,16 @@ type Step = "closed" | "email" | "code" | "guardian_sent";
 type AgeBand = "under18" | "18plus";
 
 /**
+ * Supabase decides how long the emailed code is (Email OTP Length), so the box
+ * must not pin it. The service accepts 4-10 digits, so accept the same range
+ * here: a shorter cap silently truncates a longer code and the login just fails.
+ */
+const CODE_MAX_LENGTH = 10;
+
+/**
  * Sign in to save (§5, §10).
  *
- * A 6-digit code, not a magic link: links break in Indian webmail and in-app
+ * A short numeric code, not a magic link: links break in Indian webmail and in-app
  * browsers. Under 18s cannot create an account for themselves - the guardian
  * verifies their own email and is the account holder (DPDP Act 2023). Until
  * then the student can still chat; nothing is saved.
@@ -53,8 +60,8 @@ export function SignIn({
         setStep("code");
         setMessage(
           ageBand === "under18"
-            ? "We've sent a 6-digit code to your parent or guardian."
-            : "Check your email for a 6-digit code.",
+            ? "We've sent a code to your parent or guardian."
+            : "Check your email for your sign-in code.",
         );
       } else if (data.status === "guardian_required") {
         setStep("guardian_sent");
@@ -314,18 +321,18 @@ export function SignIn({
       {step === "code" ? (
         <>
           <label htmlFor="saarthi-code" className="text-sm text-navy">
-            6-digit code
+            Code from your email
           </label>
           <input
             id="saarthi-code"
             inputMode="numeric"
             autoComplete="one-time-code"
-            maxLength={6}
+            maxLength={CODE_MAX_LENGTH}
             value={code}
             onChange={(event) =>
-              setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+              setCode(event.target.value.replace(/\D/g, "").slice(0, CODE_MAX_LENGTH))
             }
-            className="mt-1 w-32 rounded-md border border-navy/15 px-2.5 py-1.5 text-lg tracking-[0.3em] text-navy focus:border-navy/40 focus:outline-none"
+            className="mt-1 w-44 rounded-md border border-navy/15 px-2.5 py-1.5 text-lg tracking-[0.3em] text-navy focus:border-navy/40 focus:outline-none"
             placeholder="000000"
           />
           <div className="mt-3 flex gap-2">
